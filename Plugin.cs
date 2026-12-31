@@ -9,7 +9,7 @@ using Il2CppInterop.Runtime.Injection;
 
 namespace GearHider;
 
-[BepInPlugin("com.yourname.gearhider", "GearHider", "0.1.0")]
+[BepInPlugin("com.adef32.gearhider", "GearHider", "0.1.0")]
 public class Plugin : BasePlugin
 {
     internal static new ManualLogSource Log = null!;
