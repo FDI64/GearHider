@@ -139,15 +139,13 @@ internal static class SlotUiHelper
     private static bool IsLocalPlayerSlot(UiSlotView slotView)
     {
         var uiCtx = slotView.ItemUiContext;
-        var ctrl = slotView.ItemController;
-        if (uiCtx == null || ctrl == null)
+        var myInvCtrl = uiCtx?._inventoryController;
+        var owner = slotView.ItemOwner;
+
+        if (myInvCtrl == null || owner == null)
             return true;
 
-        var myInvCtrl = uiCtx._inventoryController;
-        if (myInvCtrl == null)
-            return true;
-
-        return ctrl.Pointer == myInvCtrl.Pointer;
+        return owner.Pointer == myInvCtrl.Pointer;
     }
 
     public static void AttachOrUpdate(UiSlotView? slotView, Slot? slot, bool forcePanelOk)
