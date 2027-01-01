@@ -136,6 +136,20 @@ internal static class SlotUiHelper
 {
     private const string ButtonObjName = "GearHiderEyeBtn";
 
+    private static bool IsLocalPlayerSlot(UiSlotView slotView)
+    {
+        var uiCtx = slotView.ItemUiContext;
+        var ctrl = slotView.ItemController;
+        if (uiCtx == null || ctrl == null)
+            return true;
+
+        var myInvCtrl = uiCtx._inventoryController;
+        if (myInvCtrl == null)
+            return true;
+
+        return ctrl.Pointer == myInvCtrl.Pointer;
+    }
+
     public static void AttachOrUpdate(UiSlotView? slotView, Slot? slot, bool forcePanelOk)
     {
         if (slotView == null) return;
@@ -151,7 +165,7 @@ internal static class SlotUiHelper
                 || slotView.GetComponentInParent<EquipmentTab>(true) != null
                 || slotView.GetComponentInParent<ContainersPanel>(true) != null;
 
-            if (panelOk)
+            if (panelOk && IsLocalPlayerSlot(slotView))
                 shouldShow = true;
         }
 
@@ -189,7 +203,6 @@ internal static class SlotUiHelper
             btnGo = new GameObject(ButtonObjName);
             var rt = btnGo.AddComponent<RectTransform>();
             rt.SetParent(targetParent, false);
-            // 좌측 상단 모서리에 배치 (우측 상단 아이템 이름과 겹치지 않음)
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
